@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">🔐</div>
+      <h1>Password Strength Analyzer</h1>
+      <p class="subtitle">Evaluate, strengthen, and secure your passwords</p>
+    </header>
+
+    <main>
+      <!-- Input Section -->
+      <section class="card input-card">
+        <label for="passwordInput" class="label">Enter a Password</label>
+        <div class="input-wrapper">
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="Type your password here..."
+            autocomplete="new-password"
+            spellcheck="false"
+          />
+          <button id="toggleVisibility" class="toggle-btn" aria-label="Toggle visibility">
+            👁
+          </button>
+        </div>
+        <div class="entropy-display" id="entropyDisplay" style="display:none;">
+          Entropy: <span id="entropyValue">0</span> bits
+        </div>
+      </section>
+
+      <!-- Strength Meter -->
+      <section class="card strength-card" id="strengthCard" style="display:none;">
+        <div class="strength-header">
+          <span class="strength-label">Strength</span>
+          <span class="strength-badge" id="strengthBadge">—</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <p class="crack-time" id="crackTime"></p>
+      </section>
+
+      <!-- Checklist -->
+      <section class="card checks-card" id="checksCard" style="display:none;">
+        <h2>Requirements</h2>
+        <ul class="checklist" id="checklist">
+          <li data-check="length"     class="check-item"><span class="icon">○</span> At least 8 characters</li>
+          <li data-check="uppercase"  class="check-item"><span class="icon">○</span> Uppercase letter (A–Z)</li>
+          <li data-check="lowercase"  class="check-item"><span class="icon">○</span> Lowercase letter (a–z)</li>
+          <li data-check="number"     class="check-item"><span class="icon">○</span> Number (0–9)</li>
+          <li data-check="special"    class="check-item"><span class="icon">○</span> Special character (!@#$…)</li>
+          <li data-check="length16"   class="check-item"><span class="icon">○</span> 16+ characters (recommended)</li>
+          <li data-check="noCommon"   class="check-item"><span class="icon">○</span> Not a common password</li>
+          <li data-check="noRepeat"   class="check-item"><span class="icon">○</span> No repeated patterns (aaa, 1234)</li>
+        </ul>
+      </section>
+
+      <!-- Suggestions -->
+      <section class="card suggestions-card" id="suggestionsCard" style="display:none;">
+        <h2>Stronger Alternatives</h2>
+        <p class="suggestion-note">Generated suggestions — pick one or use them as inspiration.</p>
+        <div class="suggestions-list" id="suggestionsList"></div>
+        <button class="btn-regenerate" id="regenerateBtn">↺ Generate new suggestions</button>
+      </section>
+
+      <!-- History (reuse checker) -->
+      <section class="card history-card">
+        <h2>Password Reuse Checker</h2>
+        <p class="history-note">Passwords are hashed locally (SHA-256) — nothing leaves your browser.</p>
+        <div class="history-actions">
+          <button class="btn-save" id="saveBtn">Save current password hash</button>
+          <button class="btn-clear" id="clearBtn">Clear history</button>
+        </div>
+        <div id="historyStatus" class="history-status"></div>
+        <ul class="history-list" id="historyList"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>All analysis happens in your browser. No data is sent anywhere.</p>
+    </footer>
+  </div>
+
+  <script src="analyzer.js"></script>
+</body>
+</html>
